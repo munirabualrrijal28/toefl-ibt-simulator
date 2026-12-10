@@ -1,0 +1,572 @@
+[
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-cr01.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Did you get a chance to review the lab safety rules before today's session?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-cr02.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "Would you mind if I borrowed your calculator for the statistics quiz?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-cr03.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Why wasn't Maya at the study group meeting this afternoon?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-cr04.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "Do you know where I can get my student ID card replaced?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-cr05.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "I'm worried I won't finish the research paper before Friday's deadline."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-cr06.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "How long does the campus shuttle take to reach the train station?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-cr07.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Are you planning to sign up for Professor Park's seminar next semester?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-cr08.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "Could you tell me if the writing center is open on Saturday mornings?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-cr09.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Wait\u2014didn't the dean's office move the career fair to the gymnasium?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-cr10.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "Let's grab some coffee before our afternoon lecture starts."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-cr11.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Which chapters should we focus on for Monday's review session?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-cr12.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "I just realized I left my umbrella in the lecture hall."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-conv1.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "Hi, excuse me. I'm trying to find a journal article on early twentieth-century city planning, and the online catalog says it's only in the library archives."
+      },
+      {
+        "gender": "female",
+        "text": "Sure, I can help with that. Is it from a local historical journal, or a national publication?"
+      },
+      {
+        "gender": "male",
+        "text": "It's from the 1924 Midwest Municipal Review. My professor said we have bound paper copies in Special Collections."
+      },
+      {
+        "gender": "female",
+        "text": "We do! Special Collections is on the fourth floor, though you can't check those volumes out. You'll need to fill out a request slip at the fourth-floor desk and read it in the reading room."
+      },
+      {
+        "gender": "male",
+        "text": "Got it. Can I take photos of a couple of pages with my phone so I can cite the exact quotes?"
+      },
+      {
+        "gender": "female",
+        "text": "Yes, non-flash photography is totally fine for research. Just leave your backpack in the lockers outside the reading room before you go in."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-conv2.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Good morning! I submitted a maintenance request on Tuesday because the radiator in my dorm room keeps making a loud clanking noise at night."
+      },
+      {
+        "gender": "male",
+        "text": "Let me pull up your building and room number. Are you in Maple Hall?"
+      },
+      {
+        "gender": "female",
+        "text": "Yes, room 412. I haven't heard back yet, and it's making it hard to sleep."
+      },
+      {
+        "gender": "male",
+        "text": "Aha, I see your ticket here. The heating technician checked the third floor yesterday and is scheduled for the fourth floor this afternoon between one and three."
+      },
+      {
+        "gender": "female",
+        "text": "Oh, great! Do I need to be in the room when the technician arrives?"
+      },
+      {
+        "gender": "male",
+        "text": "No, as long as you checked the box allowing entry on your form\u2014and it looks like you did. They'll leave a yellow completion card on your desk once the valve is bled."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-conv3.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "Thanks for meeting with me, Dr. Morales. I tried to register for Environmental Economics, but the system blocked me saying I'm missing a prerequisite."
+      },
+      {
+        "gender": "female",
+        "text": "Let's check your transcript. Usually that course requires Microeconomics 101. Did you take it at another school?"
+      },
+      {
+        "gender": "male",
+        "text": "Yes, I completed it over the summer at Oakridge Community College and transferred the credits in January."
+      },
+      {
+        "gender": "female",
+        "text": "Ah, transfer credits sometimes show up as general elective credits until the department verifies the syllabus. Send me a PDF of your syllabus from Oakridge, and I'll submit a prerequisite override by tomorrow morning."
+      },
+      {
+        "gender": "male",
+        "text": "I have the syllabus on my laptop right now\u2014I can email it as soon as I leave your office."
+      },
+      {
+        "gender": "female",
+        "text": "Perfect. Keep an eye on your registration portal tomorrow afternoon so you can grab one of the last three seats."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-ann1.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Attention students: the Spring Career and Internship Fair will take place this Wednesday from 11:00 AM to 3:00 PM in the Athletic Center main gymnasium. Over sixty employers from engineering, healthcare, media, and public policy will be hosting booths. Free professional headshots will be offered near the east entrance throughout the afternoon. Please remember to dress in business casual attire and bring your student ID for quick check-in."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-ann2.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "Good afternoon, Recreation Center members. Please note that the indoor lap pool will be closed all day Saturday and Sunday for annual water-filtration maintenance. During this time, the weight room, climbing wall, and basketball courts will remain open on normal weekend hours. Lap swim will reopen at 6:00 AM sharp on Monday morning. Thank you for your patience."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-ann3.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Hello filmmakers! Submissions are now open for the Tenth Annual Student Short Film Showcase. Any currently enrolled undergraduate or graduate student may submit a narrative, documentary, or animated film under twelve minutes in length. Entries must be uploaded to the Media Arts portal by midnight on May 1. Finalists will have their work screened in the Campus Theater, and audience awards include a five-hundred-dollar equipment grant."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-talk1.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "Today we're going to examine coastal wetland restoration\u2014specifically why marshes and mangrove swamps are far more valuable than they used to seem. Historically, planners drained wetlands because they viewed them as unproductive mosquito breeding grounds. Yet ecological studies over the last forty years revealed two remarkable functions.\n\nFirst, coastal wetlands act as natural storm buffers. When a hurricane drives a wall of seawater inland, dense marsh grasses and twisted mangrove roots create friction that slows wave energy and absorbs floodwater like a giant sponge. Just one kilometer of healthy marshland can reduce storm surge height by nearly half a meter.\n\nSecond, wetlands are extraordinary carbon sinks, often called 'blue carbon' ecosystems. Unlike terrestrial forests where fallen leaves decompose rapidly in open air, dead plant matter in a wetland sinks into waterlogged, oxygen-poor mud. Because decomposition slows dramatically without oxygen, carbon stays locked in wetland soil for centuries\u2014sometimes millennia.\n\nHowever, simply planting marsh grass on an eroded shoreline often fails. Restoration engineers learned they must first restore natural tidal water flow\u2014for instance, by removing old concrete levees\u2014so native sediment and seeds can rebuild the wetland naturally."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m1-talk2.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "In Renaissance Europe, one technical shift transformed Western painting more than almost any other: the transition from egg tempera to oil paint during the fifteenth century. Before oil paint became popular, artists primarily mixed powdered pigments with egg yolk\u2014a medium called tempera.\n\nTempera had clear strengths: it dried quickly and retained bright, crisp colors for centuries. Yet its fast drying time created a major limitation. Within minutes of touching a wooden panel, tempera hardened, which meant painters could not smoothly blend two shades together on the surface. Shadows had to be built up slowly using tiny hatched brushstrokes.\n\nFlemish painters like Jan van Eyck perfected an alternative by suspending pigments in purified linseed oil. Because oil dries through oxidation rather than evaporation, it stays workable on a panel for days. This allowed artists to blend tones seamlessly and apply ultra-thin, translucent layers called glazes.\n\nLight passes through those transparent oil glazes, bounces off a bright white ground layer underneath, and shines back out\u2014producing a jewel-like depth and realistic rendering of silk, glass, and human skin that tempera could never match."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2h-cr01.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "I thought the guest economist's argument about inflation was surprisingly convincing."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2h-cr02.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "Shouldn't we double-check the calibration before running the spectrometer again?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2h-cr03.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Do you happen to know whether the archival maps can be scanned for our thesis?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2h-cr04.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "I didn't expect the seminar discussion to run twenty minutes over schedule."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2h-cr05.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Would it make sense to narrow our survey sample to first-year commuters?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2h-conv1.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Professor Grant, do you have a minute to look at my research proposal outline?"
+      },
+      {
+        "gender": "male",
+        "text": "Of course, Clara. You're focusing on municipal bike-share programs, right?"
+      },
+      {
+        "gender": "female",
+        "text": "Yes, I wanted to compare usage across five major cities, including ridership data, weather effects, and station funding."
+      },
+      {
+        "gender": "male",
+        "text": "That's ambitious for a fifteen-page seminar paper. Comparing five cities across three variables might spread your analysis too thin."
+      },
+      {
+        "gender": "female",
+        "text": "Should I cut it down to two cities instead?"
+      },
+      {
+        "gender": "male",
+        "text": "Exactly. Pick two cities with contrasting winter climates and examine how ridership responds to temperature drops. That will give you a crisp, testable comparison."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2h-conv2.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "Hey Priya, did the department approve our travel grant for the geology conference in Denver?"
+      },
+      {
+        "gender": "female",
+        "text": "Mostly! They covered our airfare and conference registration, though hotel reimbursement is capped at one hundred twenty dollars a night."
+      },
+      {
+        "gender": "male",
+        "text": "Hmm, the conference hotel downtown is nearly two hundred a night."
+      },
+      {
+        "gender": "female",
+        "text": "I noticed that too. If we stay two stops away along the light-rail line, there's a clean business hotel right under the cap, and it's a ten-minute ride to the convention center."
+      },
+      {
+        "gender": "male",
+        "text": "That makes total sense. Let's book that before rooms fill up."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2h-ann1.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "Attention student researchers: beginning next semester, all human-subjects study proposals\u2014including anonymous online surveys\u2014must pass through our updated Digital Ethics Portal rather than email attachments. Because faculty reviewers meet every other Tuesday, please submit protocols at least three weeks before your planned data-collection start date. Drop-in compliance workshops will be held every Thursday at 2:00 PM in Research Hall Room 108."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2h-talk1.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Detecting planets outside our solar system\u2014exoplanets\u2014is extraordinarily tricky because stars are billions of times brighter than any planet orbiting them. Trying to photograph an exoplanet directly is like spotting a firefly hovering beside a searchlight from across an ocean. So astronomers rely primarily on two indirect methods.\n\nThe first is the radial velocity method, sometimes called the wobble method. We tend to imagine planets orbiting a motionless star, yet gravity pulls both ways: a planet's pull makes its host star trace a tiny circle. As the star wobbles toward us, its light waves compress slightly toward blue; as it wobbles away, they stretch slightly toward red\u2014a Doppler shift astronomers can measure.\n\nThe second, even more prolific technique is the transit method, used by the Kepler and TESS space telescopes. If a planet's orbit happens to align edge-on from Earth's viewpoint, the planet passes directly across its star's face once per orbit, blocking a tiny fraction of starlight\u2014often less than one percent. By timing those repeated dips in brightness, we learn the planet's orbital period and physical radius.\n\nCombining both methods is especially powerful: transit depth reveals a planet's size, while radial velocity reveals its mass. Divide mass by volume, and astronomers determine density\u2014telling us whether a distant world is rocky like Earth or gaseous like Neptune."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2e-cr01.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Do you know what time the campus bookstore closes today?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2e-cr02.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "Can you help me carry these lab boxes to the second floor?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2e-cr03.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Have you decided which topic to write about for history class?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2e-cr04.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "Is there a printer we can use in this dormitory?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2e-cr05.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Why don't we study together in the library after lunch?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2e-conv1.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "Hi Elena, are you ready for our psychology presentation tomorrow?"
+      },
+      {
+        "gender": "female",
+        "text": "Almost! I finished my slides, but I still need to print our outline for the professor."
+      },
+      {
+        "gender": "male",
+        "text": "I can print the outline for both of us\u2014I'm heading to the computer lab right now anyway."
+      },
+      {
+        "gender": "female",
+        "text": "Oh, thank you! That saves me a trip across campus."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2e-conv2.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Hello, I'd like to get a seasonal flu shot today if possible."
+      },
+      {
+        "gender": "male",
+        "text": "Certainly! You don't need an appointment for flu shots\u2014just show your student ID and fill out this short blue form."
+      },
+      {
+        "gender": "female",
+        "text": "Great. Is there any charge for students?"
+      },
+      {
+        "gender": "male",
+        "text": "No, it's completely free for all enrolled students. Have a seat in the waiting area and a nurse will call you in about ten minutes."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2e-ann1.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Hello everyone! Starting Monday, the Central Dining Hall will stay open until 10:00 PM on weeknights instead of closing at 8:30 PM. We've also added a new hot soup and salad bar near the north windows. Weekend hours will remain 8:00 AM to 8:00 PM."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\listening\\test-1\\m2e-talk1.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "Today let's look at how plants spread their seeds to new locations\u2014a process called seed dispersal. Because adult plants are rooted in one place, spreading seeds far away prevents young seedlings from competing with the parent plant for sunlight and soil nutrients.\n\nMany trees use wind dispersal. Think of maple seeds, which grow thin, wing-shaped blades. When they drop from a branch, they spin like tiny helicopter propellers, catching gusts of wind that carry them far across a field.\n\nOther plants rely on water or animals. Coconuts have thick, fibrous husks filled with air pockets so they can float across ocean currents to distant beaches. Meanwhile, berries attract birds with bright colors and sweet fruit; the hard seeds pass unharmed through the bird's digestive tract and land miles away with natural fertilizer."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\speaking\\test-1\\s1.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Welcome to the university library circulation desk."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\speaking\\test-1\\s2.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Academic journals are shelved in the main book stacks."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\speaking\\test-1\\s3.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Students can reserve private study carrels for quiet exam preparation."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\speaking\\test-1\\s4.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Please scan your student ID card at the self-checkout kiosk."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\speaking\\test-1\\s5.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Power outlets are built into every table for students using laptops."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\speaking\\test-1\\s6.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Course reserve textbooks on this cart may be borrowed for three hours at a time."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\speaking\\test-1\\s7.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Remember to silence your mobile phone before entering the quiet study zone."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\speaking\\test-1\\int-scenario.wav",
+    "segments": [
+      {
+        "gender": "male",
+        "text": "You have agreed to participate in a university research interview about teamwork and collaboration. Dr. Sarah Chen will ask you four questions. You will have 45 seconds to answer each question, with no preparation time."
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\speaking\\test-1\\int-q1.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Tell me about a time you worked on a group project at school or work. What was your role, and what made the collaboration succeed or struggle?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\speaking\\test-1\\int-q2.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "When starting a challenging assignment, do you prefer dividing tasks individually right away, or brainstorming together as a team first? Why?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\speaking\\test-1\\int-q3.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "Some educators believe every student in a group project should receive the exact same grade. Do you agree or disagree with this approach?"
+      }
+    ]
+  },
+  {
+    "path": "D:\\Desktop Projects 2025\\TOEFL IBT Prep test\\frontend\\public\\assets\\audio\\speaking\\test-1\\int-q4.wav",
+    "segments": [
+      {
+        "gender": "female",
+        "text": "As remote work and online classes become more common, how do you think teamwork habits will change over the next ten years?"
+      }
+    ]
+  }
+]

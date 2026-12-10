@@ -1,0 +1,9 @@
+How to Run
+Start Backend:
+powershell
+py -m backend.server
+Start Frontend (in a second terminal):
+powershell
+cd frontend
+npm.cmd run dev
+Open http://localhost:5173 in your browser.

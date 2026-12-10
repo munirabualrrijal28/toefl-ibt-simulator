@@ -1,11 +1,31 @@
-import random
-from typing import List, Optional
+import copy
+from pathlib import Path
+from typing import Any, Dict
 from uuid import UUID, uuid4
-from fastapi import FastAPI, Depends, HTTPException
+
+from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from sqlmodel import Session, select, col
-from .database import engine, create_db_and_tables
-from .models import TestSession, SectionState, QuestionItem, UserResponse, SubmitPayload, SessionStartResponse
+from fastapi.staticfiles import StaticFiles
+from sqlmodel import Session
+
+from .database import create_db_and_tables, engine
+from .models import (
+    CompleteSectionRequest,
+    SaveAnswersRequest,
+    SelfRatingRequest,
+    StartSessionRequest,
+    TestSession,
+)
+from .scoring import (
+    calculate_full_report,
+    compute_listening_routing,
+    compute_reading_routing,
+)
+from .test_bank import TEST_1_DATA, strip_answer_keys
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+UPLOADS_DIR = PROJECT_ROOT / "backend" / "uploads"
+UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(title="2026 TOEFL iBT Simulator API")
 
@@ -16,166 +36,228 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.mount("/uploads", StaticFiles(directory=str(UPLOADS_DIR)), name="uploads")
+
+
 @app.on_event("startup")
 def on_startup():
     create_db_and_tables()
+
 
 def get_session():
     with Session(engine) as session:
         yield session
 
-@app.post("/session/start", response_model=SessionStartResponse)
-def start_session(db: Session = Depends(get_session)):
-    session = TestSession(id=uuid4())
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "format": "2026"}
+
+
+@app.get("/test/{test_id}")
+def get_test_bundle(test_id: str):
+    if test_id != "test1":
+        raise HTTPException(status_code=404, detail="Test not found")
+    return strip_answer_keys(TEST_1_DATA)
+
+
+@app.post("/session/start")
+def start_session(payload: StartSessionRequest = StartSessionRequest(), db: Session = Depends(get_session)):
+    initial_section = payload.selected_section or "reading"
+    session = TestSession(
+        id=uuid4(),
+        test_id=payload.test_id,
+        selected_section=payload.selected_section,
+        current_section=initial_section,
+    )
     db.add(session)
     db.commit()
     db.refresh(session)
-    
-    reading_state = SectionState(
-        session_id=session.id,
-        section_name="Reading",
-        stage="ROUTING"
-    )
-    db.add(reading_state)
+    return {
+        "id": str(session.id),
+        "test_id": session.test_id,
+        "selected_section": session.selected_section,
+        "current_section": session.current_section,
+        "created_at": session.created_at.isoformat(),
+    }
+
+
+@app.get("/session/{session_id}")
+def get_session_state(session_id: UUID, db: Session = Depends(get_session)):
+    session = db.get(TestSession, session_id)
+    if not session:
+        raise HTTPException(status_code=404, detail="Session not found")
+    return {
+        "id": str(session.id),
+        "test_id": session.test_id,
+        "selected_section": session.selected_section,
+        "current_section": session.current_section,
+        "reading_path": session.reading_path,
+        "listening_path": session.listening_path,
+        "answers": session.answers_json,
+        "sentence_orders": session.sentence_orders_json,
+        "writing_content": session.writing_content_json,
+        "recordings": session.recordings_json,
+        "completed_sections": session.completed_sections_json,
+        "is_completed": session.is_completed,
+    }
+
+
+@app.post("/session/{session_id}/save-answers")
+def save_answers(session_id: UUID, payload: SaveAnswersRequest, db: Session = Depends(get_session)):
+    session = db.get(TestSession, session_id)
+    if not session:
+        raise HTTPException(status_code=404, detail="Session not found")
+
+    if payload.answers is not None:
+        merged = dict(session.answers_json or {})
+        merged.update(payload.answers)
+        session.answers_json = merged
+
+    if payload.sentence_orders is not None:
+        merged_orders = dict(session.sentence_orders_json or {})
+        merged_orders.update(payload.sentence_orders)
+        session.sentence_orders_json = merged_orders
+
+    if payload.writing_content is not None:
+        merged_writing = dict(session.writing_content_json or {})
+        merged_writing.update(payload.writing_content)
+        session.writing_content_json = merged_writing
+
+    if payload.current_section is not None:
+        session.current_section = payload.current_section
+
+    db.add(session)
     db.commit()
-    return SessionStartResponse(id=session.id, created_at=session.created_at)
+    return {"status": "saved"}
 
-@app.get("/session/{session_id}/current-state", response_model=SectionState)
-def get_current_state(session_id: UUID, db: Session = Depends(get_session)):
-    state = db.exec(
-        select(SectionState)
-        .where(SectionState.session_id == session_id)
-        .where(SectionState.is_done == False)
-    ).first()
-    
-    if not state:
-        sections_done = db.exec(
-            select(SectionState.section_name)
-            .where(SectionState.session_id == session_id)
-            .where(SectionState.is_done == True)
-        ).all()
-        
-        next_section_name = None
-        if "Reading" not in sections_done: next_section_name = "Reading"
-        elif "Listening" not in sections_done: next_section_name = "Listening"
-        elif "Writing" not in sections_done: next_section_name = "Writing"
-        elif "Speaking" not in sections_done: next_section_name = "Speaking"
-        
-        if next_section_name:
-            new_state = SectionState(
-                session_id=session_id,
-                section_name=next_section_name,
-                stage="ROUTING" if next_section_name in ["Reading", "Listening"] else "FIXED"
-            )
-            db.add(new_state)
-            db.commit()
-            db.refresh(new_state)
-            return new_state
-        else:
-            raise HTTPException(status_code=404, detail="Test completed")
-    
-    return state
 
-@app.get("/session/{session_id}/next-item", response_model=QuestionItem)
-def get_next_item(session_id: UUID, db: Session = Depends(get_session)):
-    current_state = get_current_state(session_id, db)
-    
-    # Get answered question IDs as strings for reliable comparison
-    answered_rows = db.exec(
-        select(UserResponse.question_id).where(UserResponse.session_id == session_id)
-    ).all()
-    answered_id_strings = [str(qid) for qid in answered_rows]
-    
-    pool = "ROUTING"
-    if current_state.stage == "ADAPTIVE_A_STANDARD": pool = "STANDARD"
-    elif current_state.stage == "ADAPTIVE_B_HARD": pool = "HARD"
-    elif current_state.stage == "FIXED": pool = "FIXED"
+@app.post("/session/{session_id}/route/{section}")
+def route_module_2(session_id: UUID, section: str, payload: SaveAnswersRequest = SaveAnswersRequest(), db: Session = Depends(get_session)):
+    session = db.get(TestSession, session_id)
+    if not session:
+        raise HTTPException(status_code=404, detail="Session not found")
 
-    # Get ALL items in this section+pool
-    all_pool_items = db.exec(
-        select(QuestionItem)
-        .where(QuestionItem.section == current_state.section_name)
-        .where(QuestionItem.difficulty_pool == pool)
-    ).all()
-    
-    # Filter out answered items using string comparison (reliable across DB backends)
-    available_items = [item for item in all_pool_items if str(item.id) not in answered_id_strings]
-    
-    if not available_items:
-        if current_state.stage == "ROUTING":
-            calculate_routing(current_state, session_id, db)
-            return get_next_item(session_id, db)
-        else:
-            current_state.is_done = True
-            db.add(current_state)
-            db.commit()
-            return get_next_item(session_id, db)
+    if payload.answers:
+        merged = dict(session.answers_json or {})
+        merged.update(payload.answers)
+        session.answers_json = merged
 
-    return random.choice(available_items)
-
-def calculate_routing(state: SectionState, session_id: UUID, db: Session):
-    responses = db.exec(
-        select(UserResponse).where(UserResponse.session_id == session_id)
-        .join(QuestionItem).where(QuestionItem.section == state.section_name)
-        .where(QuestionItem.difficulty_pool == "ROUTING")
-    ).all()
-    
-    if not responses:
-        state.stage = "ADAPTIVE_A_STANDARD"
+    if section == "reading":
+        result = compute_reading_routing(TEST_1_DATA["reading"], session.answers_json or {})
+        session.reading_path = result["routingPath"]
+    elif section == "listening":
+        result = compute_listening_routing(TEST_1_DATA["listening"], session.answers_json or {})
+        session.listening_path = result["routingPath"]
     else:
-        correct_count = sum(1 for r in responses if r.is_correct)
-        accuracy = correct_count / len(responses)
-        state.stage = "ADAPTIVE_B_HARD" if accuracy >= 0.70 else "ADAPTIVE_A_STANDARD"
-    
-    db.add(state)
-    db.commit()
+        raise HTTPException(status_code=400, detail="Only reading and listening are adaptive")
 
-@app.post("/session/{session_id}/submit-response")
-def submit_response(session_id: UUID, payload: SubmitPayload, db: Session = Depends(get_session)):
-    item = db.get(QuestionItem, payload.question_id)
-    if not item:
-        raise HTTPException(status_code=404, detail="Question not found")
-        
-    is_correct = False
-    if item.correct_answer_key:
-        is_correct = (payload.text_payload == item.correct_answer_key)
-    else:
-        is_correct = True
-        
-    response = UserResponse(
-        session_id=session_id,
-        question_id=payload.question_id,
-        text_payload=payload.text_payload,
-        audio_payload_path=payload.audio_path,
-        is_correct=is_correct
-    )
-    db.add(response)
+    db.add(session)
     db.commit()
-    return {"status": "success", "is_correct": is_correct}
+    return result
+
+
+@app.post("/session/{session_id}/complete-section")
+def complete_section(session_id: UUID, payload: CompleteSectionRequest, db: Session = Depends(get_session)):
+    session = db.get(TestSession, session_id)
+    if not session:
+        raise HTTPException(status_code=404, detail="Session not found")
+
+    done = list(session.completed_sections_json or [])
+    if payload.section not in done:
+        done.append(payload.section)
+    session.completed_sections_json = done
+
+    order = ["reading", "listening", "writing", "speaking"]
+    if session.selected_section:
+        session.is_completed = True
+    else:
+        idx = order.index(payload.section) if payload.section in order else -1
+        if 0 <= idx < len(order) - 1:
+            session.current_section = order[idx + 1]
+        else:
+            session.is_completed = True
+
+    db.add(session)
+    db.commit()
+    return {
+        "completed_sections": session.completed_sections_json,
+        "current_section": session.current_section,
+        "is_completed": session.is_completed,
+    }
+
+
+@app.post("/session/{session_id}/upload-audio")
+async def upload_speaking_audio(
+    session_id: UUID,
+    task_id: str = Form(...),
+    duration: float = Form(0.0),
+    file: UploadFile = File(...),
+    db: Session = Depends(get_session),
+):
+    session = db.get(TestSession, session_id)
+    if not session:
+        raise HTTPException(status_code=404, detail="Session not found")
+
+    session_dir = UPLOADS_DIR / str(session_id)
+    session_dir.mkdir(parents=True, exist_ok=True)
+    ext = Path(file.filename or "clip.webm").suffix or ".webm"
+    safe_task = "".join(c for c in task_id if c.isalnum() or c in "-_")
+    dest = session_dir / f"{safe_task}{ext}"
+    content = await file.read()
+    dest.write_bytes(content)
+
+    audio_url = f"http://localhost:8000/uploads/{session_id}/{dest.name}"
+    recs = dict(session.recordings_json or {})
+    recs[task_id] = {"audioUrl": audio_url, "duration": duration}
+    session.recordings_json = recs
+    db.add(session)
+    db.commit()
+    return {"task_id": task_id, "audioUrl": audio_url, "duration": duration}
+
+
+@app.post("/session/{session_id}/rate-self")
+def update_self_ratings(session_id: UUID, payload: SelfRatingRequest, db: Session = Depends(get_session)):
+    session = db.get(TestSession, session_id)
+    if not session:
+        raise HTTPException(status_code=404, detail="Session not found")
+
+    merged = dict(session.self_ratings_json or {})
+    for k, v in payload.ratings.items():
+        merged[k] = max(0.0, min(5.0, float(v)))
+    session.self_ratings_json = merged
+    db.add(session)
+    db.commit()
+    return get_final_score(session_id, db)
+
 
 @app.get("/session/{session_id}/score")
 def get_final_score(session_id: UUID, db: Session = Depends(get_session)):
-    states = db.exec(select(SectionState).where(SectionState.session_id == session_id)).all()
-    
-    total_band = 0
-    for state in states:
-        if not state.band_score:
-            if state.stage == "ADAPTIVE_B_HARD":
-                state.band_score = round(random.uniform(4.0, 6.0) * 2) / 2
-            else:
-                state.band_score = round(random.uniform(1.0, 4.5) * 2) / 2
-        total_band += state.band_score
-        db.add(state)
-    
-    avg_score = total_band / max(len(states), 1)
     session = db.get(TestSession, session_id)
-    if session:
-        session.overall_score = round(avg_score * 2) / 2
-        session.is_completed = True
-        db.add(session)
-        db.commit()
-        
+    if not session:
+        raise HTTPException(status_code=404, detail="Session not found")
+
+    sections_filter = [session.selected_section] if session.selected_section else None
+    report = calculate_full_report(
+        TEST_1_DATA,
+        session.answers_json or {},
+        session.sentence_orders_json or {},
+        session.writing_content_json or {},
+        session.recordings_json or {},
+        reading_path=session.reading_path,
+        listening_path=session.listening_path,
+        self_ratings=session.self_ratings_json or {},
+        sections_filter=sections_filter,
+    )
+
+    session.overall_score = report["overallBand"]
+    session.is_completed = True
+    db.add(session)
+    db.commit()
+
     return {
-        "overall_score": session.overall_score if session else 0,
-        "sections": [{"id": s.id, "section_name": s.section_name, "band_score": s.band_score, "stage": s.stage} for s in states]
+        "session_id": str(session.id),
+        "test_id": session.test_id,
+        "selected_section": session.selected_section,
+        **report,
     }

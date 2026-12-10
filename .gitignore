@@ -3,3 +3,7 @@ __pycache__/
 venv/
 env/
 *.sqlite3
+backend/uploads/
+frontend/dist/
+frontend/node_modules/
+frontend/public/assets/audio/

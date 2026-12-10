@@ -1,175 +1,90 @@
 # TOEFL iBT Simulator — 2026 Adaptive Edition
 
-A full-stack, multi-stage adaptive TOEFL iBT practice simulator aligned to CEFR band scoring (1.0 – 6.0). The application simulates the real 2026 TOEFL iBT exam format with adaptive difficulty routing, timed sections, and diverse question types across all four language skills.
+A full-stack TOEFL iBT 2026 practice simulator aligned to the official 1.0–6.0 CEFR band scale. Simulates the complete 4-section exam flow (120 questions & tasks across ~90 minutes) with two-stage adaptive difficulty routing, ETS-style dual-pane and module-based interfaces, embedded spoken audio, microphone recording, and detailed post-test review.
 
 ---
 
 ## Tech Stack
 
-| Layer    | Technology                                           |
-| -------- | ---------------------------------------------------- |
-| Backend  | Python · FastAPI · SQLModel · SQLite                 |
-| Frontend | React 19 · TypeScript · Vite · TailwindCSS 4 · Axios |
-| Icons    | Lucide React                                         |
-| Database | SQLite (file-based, `toefl_simulator.db`)            |
+| Layer    | Technology                                                  |
+| -------- | ----------------------------------------------------------- |
+| Backend  | Python · FastAPI · SQLModel · SQLite                        |
+| Frontend | React 19 · TypeScript · Vite · TailwindCSS 4 · Lucide React |
+| Audio    | Pre-generated TTS `.wav` clips + Web Speech API fallback    |
+| Database | SQLite (`toefl_simulator.db`)                               |
 
 ---
 
-## Architecture Overview
+## Test Structure (2026 Format · 120 Total Items)
 
+### 1. Reading (50 questions · Adaptive)
+- **Module 1 (Router · 35 questions · 21:00):**
+  - 2 × *Complete the Words* paragraphs (20 inline missing-letter gaps)
+  - 4 × *Read in Daily Life* stimuli (Email, Text Chain in phone UI, Notice, Email — 10 questions)
+  - 1 × *Academic Passage* with optional highlighted reference text (5 questions)
+- **Adaptive Routing:** ≥ 60% on Module 1 routes to **Hard Module 2**; < 60% routes to **Standard/Easy Module 2**.
+- **Module 2 (15 questions · 9:00):**
+  - 1 × *Complete the Words* paragraph (10 gaps)
+  - 1 × *Academic Passage* (5 questions)
+- Includes **Back**, **Review Grid** (Answered / Unanswered / Not Seen), **Time Remaining**, and **End of Module** screens.
+
+### 2. Listening (47 questions · Adaptive)
+- **Module 1 (Router · 32 questions):**
+  - 12 × *Listen and Choose a Response* (speaker portrait, options unlock after audio, 20s timer)
+  - 3 × *Conversations* (2 questions each, 20s per question)
+  - 3 × *Announcements* (2 questions each, 20s per question)
+  - 2 × *Academic Talks* (4 questions each, 30s per question)
+- **Module 2 (15 questions · Adaptive Hard/Easy):**
+  - 5 × *Choose a Response* + 2 × *Conversations* (4q) + 1 × *Announcement* (2q) + 1 × *Academic Talk* (4q)
+- Audio plays **once** automatically with volume control and click-to-play fallback if blocked by browser autoplay policy.
+
+### 3. Writing (12 tasks · 3 Timed Modules)
+- **Module 1 — Build a Sentence** (10 items · 6:00): Two-avatar dialogue with clickable/draggable word chunks, optional extra distractor word, Back, and Review.
+- **Module 2 — Write an Email** (1 task · 7:00): Split-pane prompt + email editor (`To:`, `Subject:`, Cut/Paste/Undo/Redo, toggleable Word Count).
+- **Module 3 — Write for an Academic Discussion** (1 task · 10:00): Professor prompt + 2 classmate posts + response editor.
+
+### 4. Speaking (11 tasks · ~8 min)
+- **Part 1 — Listen and Repeat** (7 tasks): Shared University Library scene with dynamic SVG area highlighting, spoken prompt, 880 Hz beep, live mic waveform, and 8s/10s/12s countdown.
+- **Part 2 — Take an Interview** (4 tasks): Overview → Scenario narration → 4 interview prompts, immediate beep, and 45s auto-recording (0s prep time).
+
+---
+
+## Replacing Audio / Visual Assets
+
+All audio and visual assets live in `frontend/public/assets/` and are referenced by `backend/test_bank.py`:
+- `frontend/public/assets/audio/listening/test-1/*.wav` — Listening clips (replace with your own `.mp3`/`.wav` and update paths if changing extension).
+- `frontend/public/assets/audio/speaking/test-1/*.wav` — Listen & Repeat and Interview clips.
+- `frontend/public/assets/images/speaking/library-scene.svg` — Scene illustration matched to `sceneParts` boxes in `backend/test_bank.py`.
+- `frontend/public/assets/images/avatars/*.svg` & `listening/*.svg` — Speaker avatars and scene cards.
+- Optional `.mp4` interviewer videos can be added by setting `videoSrc` on each question in `backend/test_bank.py`.
+
+To regenerate the default TTS `.wav` files and SVG placeholders:
+```powershell
+py scripts/prepare_assets.py
+powershell -ExecutionPolicy Bypass -File scripts/generate_audio.ps1
 ```
-TOEFL IBT Prep test/
-├── backend/                  # FastAPI REST API + data layer
-│   ├── main.py               # API endpoints & adaptive routing logic
-│   ├── models.py             # SQLModel ORM models (TestSession, SectionState, QuestionItem, UserResponse)
-│   ├── database.py           # SQLite engine & session factory
-│   ├── seed.py               # Seed script — 63 CEFR-aligned questions
-│   └── requirements.txt      # Python dependencies
-├── frontend/                 # React SPA
-│   ├── src/
-│   │   ├── App.tsx            # Main application component (all screens & question renderers)
-│   │   ├── components/
-│   │   │   └── Shell.tsx      # Dual-pane exam layout with countdown timer
-│   │   └── services/
-│   │       └── api.ts         # Axios client & session service
-│   ├── package.json
-│   └── vite.config.ts
-├── simulator.html             # Standalone HTML prototype
-├── test_no_repeat.py          # Test script to verify no-repeat item selection
-└── toefl_simulator.db         # SQLite database file
-```
-
----
-
-## How It Works
-
-### Adaptive Routing Engine
-
-The test uses a **multi-stage adaptive approach** that mirrors the real 2026 TOEFL iBT format:
-
-1. **Routing Stage** — The test begins with a set of routing questions in each adaptive section (Reading, Listening).
-2. **Performance Evaluation** — After routing, the engine calculates the student's accuracy. If accuracy ≥ 70%, the student is routed to the **Hard (Academic)** pool; otherwise, they proceed to the **Standard** pool.
-3. **Fixed Path** — Writing and Speaking sections follow a fixed (non-adaptive) path with set question pools.
-
-### Difficulty Pools
-
-| Pool       | Description                                          |
-| ---------- | ---------------------------------------------------- |
-| `ROUTING`  | Initial placement questions (Reading, Listening)     |
-| `STANDARD` | Standard difficulty (routed if accuracy < 70%)       |
-| `HARD`     | Academic-level difficulty (routed if accuracy ≥ 70%) |
-| `FIXED`    | Non-adaptive pool (Writing, Speaking)                |
-
-### Scoring
-
-Each section receives a CEFR-aligned band score. Hard-path students score in the 4.0–6.0 range, while standard-path students score in the 1.0–4.5 range. An overall score is calculated as the average across all sections.
-
----
-
-## Test Sections & Question Types
-
-### Reading (30 min, Adaptive)
-
-- **READ_DAILY_LIFE** — Comprehension of everyday passages (notices, announcements)
-- **COMPLETE_WORDS** — Fill in missing word parts from academic passages
-- **ACADEMIC_PASSAGE** — University-level reading comprehension (Hard pool)
-
-### Listening (29 min, Adaptive)
-
-- **LISTEN_AND_RESPONSE** — Short conversation / campus-life comprehension
-- **ACADEMIC_TALK** — Academic lecture comprehension (Hard pool)
-
-### Writing (23 min, Fixed)
-
-- **BUILD_SENTENCE** — Arrange scrambled words into grammatically correct sentences
-- **WRITE_EMAIL** — Compose formal emails with guided bullet points
-- **ACADEMIC_DISCUSSION** — Respond to academic discussion prompts with context
-
-### Speaking (8 min, Fixed)
-
-- **LISTEN_AND_REPEAT** — Repeat academic sentences (uses browser microphone)
-- **TAKE_INTERVIEW** — Open-ended spoken responses to interview prompts
-
----
-
-## Content Bank
-
-The seed script (`backend/seed.py`) populates the database with **63 unique, CEFR-aligned questions** distributed across all four sections and multiple difficulty pools. All content is original and covers diverse academic and daily-life topics.
-
----
-
-## API Endpoints
-
-| Method | Endpoint                        | Description                        |
-| ------ | ------------------------------- | ---------------------------------- |
-| POST   | `/session/start`                | Create a new test session          |
-| GET    | `/session/{id}/current-state`   | Get the active section state       |
-| GET    | `/session/{id}/next-item`       | Fetch the next question (adaptive) |
-| POST   | `/session/{id}/submit-response` | Submit an answer                   |
-| GET    | `/session/{id}/score`           | Get final scores after completion  |
 
 ---
 
 ## How to Run
 
-### Backend
+### Backend (Zero-dependency Python stdlib server — recommended)
+```powershell
+py -m backend.server
+```
 
-```bash
-cd backend
-pip install -r requirements.txt
-python -m backend.seed          # Seed the question database
+Or with FastAPI / Uvicorn (if `backend/requirements.txt` is installed):
+```powershell
+pip install -r backend/requirements.txt
+python -m backend.seed
 uvicorn backend.main:app --reload --port 8000
 ```
 
 ### Frontend
-
-```bash
+```powershell
 cd frontend
-npm install
-npm run dev                     # Starts on http://localhost:5173
+npm.cmd install
+npm.cmd run dev
 ```
 
-The frontend expects the backend to be running at `http://localhost:8000`.
-
----
-
-## Key Features
-
-- **Realistic exam simulation** with section-specific time limits and countdown timer
-- **Multi-stage adaptive difficulty** routing based on real-time performance
-- **Dual-pane exam UI** with a professional shell layout mirroring the actual TOEFL interface
-- **Microphone recording** for the Speaking section (browser MediaRecorder API)
-- **Word counter** for writing tasks
-- **Results dashboard** with per-section band scores and overall CEFR score
-- **No question repeats** — the engine tracks answered items per session to prevent duplicates
-- **Glassmorphism landing page** with gradient accents and smooth transitions
-
-
-
-----------------------------------------
-# toefl-ibt-simulator
-A dynamic, multi-stage TOEFL iBT test simulator built with FastAPI. [Work in Progress]
-
-# 🎓 TOEFL iBT Test Simulator [Work in Progress]
-
-## 📝 Overview
-A dynamic, multi-stage TOEFL iBT test simulator designed to replicate the official exam environment. Currently focusing on the **Reading Section**, this backend application is built to handle complex, time-sensitive testing logic, asynchronous operations, and dynamic content delivery. 
-
-## 🚀 Tech Stack
-* **Backend Framework:** FastAPI (Python)
-* **Architecture:** RESTful API design & Modular structure
-* **Data Handling:** Pydantic (Data validation) & JSON/Relational Database
-
-## ⚙️ Key Features
-* **Asynchronous Performance:** Built utilizing FastAPI's async capabilities for high-performance, non-blocking API requests.
-* **Reading Module (Active):** Fully functional reading comprehension engine with real-time logical evaluation.
-* **Scalable System Design:** Architected with a clean, modular structure to seamlessly integrate upcoming sections (Listening, Speaking, Writing).
-* **Robust Routing:** Efficient endpoint routing to manage multi-stage test states and user sessions.
-
-
-```
-## 🚧 Roadmap
-[x] Core Backend Architecture ,
-[x] Reading Section Logic & API Endpoints , 
-[ ] Listening Section Integration ,
-[ ] Database Migration & User Authentication
+Open `http://localhost:5173` in your browser.
